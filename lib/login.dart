@@ -18,6 +18,22 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _formkey = GlobalKey<FormState>();
 
+  // Radio
+  String gender = "Male";
+
+  //  Checkbox
+  bool isChecked =false;
+
+  //  Dropdown
+  String selectedCity = "Rajkot" ;
+
+  // Slider
+  double fees = 500;
+
+  final topics = ["topics1","topics2"];
+
+  DateTime selectedDate =DateTime.now();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -78,11 +94,100 @@ class _LoginScreenState extends State<LoginScreen> {
               return null;
             },
           ),
-          const SizedBox(height: 20,),
+
+
+           Row(
+             children: [
+               Radio(value: gender),
+               Text('Male'),
+               Radio<String>(value: gender,onChanged: (value){
+                 setState(() {
+                   gender = value!;
+                 });
+               },),
+               Text('Female'),
+             ],
+           ),
+
+           Row(
+             children: [
+               Text("CheckBox"),
+             ],
+           ),
+
+           Row(
+             children: [
+               Checkbox(value: isChecked, onChanged:(value){
+                 setState(() {
+                    isChecked = value!;
+                 });
+               }),
+               Text('10th'),
+             ],
+           ),
+
+          Row(
+            children: [
+              Checkbox(value: isChecked, onChanged:(value){
+                setState(() {
+                  isChecked = value!;
+                });
+              }),
+              Text('12th'),
+            ],
+          ),
+
+          Row(
+            children: [
+              Checkbox(value: isChecked, onChanged:(value){
+                setState(() {
+                  isChecked = value!;
+                });
+              }),
+              Text('Graduate'),
+            ],
+          ),
+
+          DropdownButton<String>(
+              items:  [
+                DropdownMenuItem(value: "Rajkot", child: Text("Rajkot")),
+                DropdownMenuItem(value: "Ahmedabad", child: Text("Ahmedabad")),
+                DropdownMenuItem(value: "Surat", child: Text("Surat")),
+                DropdownMenuItem(value: "Baroda", child: Text("Baroda")),
+              ],
+              value: selectedCity,
+              isExpanded: true,
+              onChanged: (String? newValue) {
+                setState(() {
+                  selectedCity = newValue!;
+                });
+              }),
+
+
+           SizedBox(height: 20,),
           ElevatedButton(
               onPressed: _validate,
               child: Text('Login'),
-          )
+          ),
+
+          Column(
+            children: [
+              Text("Fees: ₹${fees.toInt()}"),
+              Slider(
+                min: 100,
+                max: 5000,
+                value: fees,
+                onChanged: (value) {
+                  setState(() {
+                    fees = value;
+                  });
+                },
+              ),
+
+
+
+            ],
+          ),
         ],
       ),
       ),
